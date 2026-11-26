@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toy Renderer</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #1a1a1a;
+        }
+        #canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <!-- The renderer attaches to this canvas (see CANVAS_ID in src/lib.rs) -->
+    <canvas id="canvas"></canvas>
+    <script type="module">
+        import init from './pkg/toy_renderer.js';
+        document.getElementById('canvas').addEventListener('contextmenu', event => {
+            event.preventDefault();
+        });
+        init();
+    </script>
+</body>
+</html>

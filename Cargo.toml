@@ -1,34 +1,45 @@
 [package]
-name = "wgpu_manager"
+name = "toy_renderer"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.95"
+
+# cdylib is needed for wasm-bindgen (browser build),
+# rlib lets the native binary link against this crate.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["demo-web"]
+demo-web = []
 
 [dependencies]
-winit = { version = "0.29", features = ["rwh_05", "wayland"] }
-bytemuck = {version="1.13.1", features = ["derive"]}
-cgmath = "*"
-cfg-if="1.0.0"
-pollster = "*"
-env_logger = "0.10.0"
-wgpu = "24.0.0"
-line_drawing = "1.0.0"
-lazy_static = "1.4.0"
+anyhow = "1.0.104"
+winit = { version = "0.30", features = ["android-native-activity"] }
+env_logger = "0.11.11"
+log = "0.4"
+wgpu = "30.0.1"
+pollster = "1.0.1"
+glam = "0.34"
+web-time = "1.1"
+bytemuck = { version = "1", features = ["derive"] }
+rapier3d = "0.36.0"
+egui = { version = "0.37.0", features = ["default_fonts"] }
+egui-winit = { version = "0.37.0", default-features = false, features = ["x11", "wayland"] }
+egui-wgpu = { version = "0.37.0", default-features = false, features = ["winit"] }
+
+# Browser-only dependencies
+[target.'cfg(target_arch = "wasm32")'.dependencies]
 console_error_panic_hook = "0.1.6"
 console_log = "1.0"
 wasm-bindgen = "0.2"
-js-sys="0.3.77"
-web-sys = { version = "0.3", features = [
-    "Document",
-    "Window",
-    "Element",
-    "Gpu",
-    "HtmlElement",
-    "Performance",
-    "HtmlCanvasElement"
-]}
-wasm-bindgen-futures = "0.4.37"
-image = "*"
-
+wasm-bindgen-futures = "0.4"
+# Enable the WebGL2 fallback so the app also works in browsers
+# without WebGPU support.
+wgpu = { version = "30.0.1", features = ["webgl"] }
 
 [dev-dependencies]
-wasm-bindgen-test = "0.2"
+wasm-bindgen-test = "0.3.79"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
+wait-timeout = "0.2"

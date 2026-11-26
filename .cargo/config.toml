@@ -1,0 +1,3 @@
+[env]
+TOY_RENDERER_WINDOW_SYSTEM = { value = "x11", force = false }
+RUST_LOG = { value = "info", force = false }
